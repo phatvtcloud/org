@@ -250,148 +250,6 @@
       color: #f97316;
     }
 
-    /* Table section */
-    .table-section {
-      padding: 0 32px 40px;
-    }
-
-    .table-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .table-header h2 {
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    .search-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 12px;
-      color: var(--text);
-      font-size: 13px;
-      width: 220px;
-      outline: none;
-    }
-
-    .search-box:focus {
-      border-color: var(--accent);
-    }
-
-    .table-wrap {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    thead th {
-      background: var(--card2);
-      padding: 12px 14px;
-      text-align: left;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      color: var(--muted);
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-      position: sticky;
-      top: 0;
-    }
-
-    tbody td {
-      padding: 10px 14px;
-      border-bottom: 1px solid rgba(45, 49, 85, .5);
-      white-space: nowrap;
-    }
-
-    tbody tr:hover td {
-      background: rgba(108, 99, 255, .05);
-    }
-
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 8px;
-      border-radius: 5px;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .badge-rack {
-      background: rgba(108, 99, 255, .2);
-      color: var(--rack-color);
-    }
-
-    .badge-san {
-      background: rgba(0, 212, 170, .15);
-      color: var(--san-color);
-    }
-
-    .badge-ok {
-      background: rgba(0, 212, 170, .15);
-      color: var(--accent2);
-    }
-
-    .badge-warn {
-      background: rgba(255, 184, 48, .15);
-      color: var(--warn);
-    }
-
-    .badge-danger {
-      background: rgba(255, 77, 109, .15);
-      color: var(--danger);
-    }
-
-    .num {
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-      font-weight: 500;
-    }
-
-    .sku-code {
-      font-family: monospace;
-      font-size: 12px;
-      color: var(--accent);
-    }
-
-    /* Progress bar inside cell */
-    .mini-bar-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .mini-bar {
-      height: 6px;
-      border-radius: 3px;
-      min-width: 4px;
-      transition: width .3s;
-    }
-
-    .mini-bar-rack {
-      background: var(--rack-color);
-    }
-
-    .mini-bar-san {
-      background: var(--san-color);
-    }
-
     /* Tab system */
     .tab-bar {
       padding: 0 32px 0;
@@ -867,6 +725,107 @@
       transform: none;
       box-shadow: none;
     }
+
+    /* Rule hover tooltip */
+    .rule-tip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .rule-tip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(108, 99, 255, .14);
+      border: 1px solid rgba(108, 99, 255, .4);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: help;
+      transition: all .15s;
+      white-space: nowrap;
+    }
+
+    .rule-tip:hover .rule-tip-btn {
+      background: rgba(108, 99, 255, .28);
+      border-color: var(--accent);
+    }
+
+    .rule-tip-box {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 360px;
+      background: #181b28;
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, .55);
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity .18s ease, transform .18s ease, visibility .18s;
+      pointer-events: none;
+      text-align: left;
+      font-weight: 400;
+    }
+
+    .rule-tip.tip-left .rule-tip-box {
+      right: auto;
+      left: 0;
+    }
+
+    .rule-tip:hover .rule-tip-box {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .rule-tip-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--warn);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rule-tip-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .rule-tip-list li {
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .rule-tip-list li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--accent2);
+      font-weight: 700;
+    }
+
+    .rule-tip-list b {
+      color: #fff;
+    }
+
+    .rule-tip-list .hl {
+      color: var(--accent2);
+      font-weight: 600;
+    }
   </style>
 </head>
 
@@ -877,6 +836,18 @@
     <div>
       <h1>Racking Ops – MTD Inventory vs SO</h1>
       <p>Merge INV14 + SO04 · Rack / Sàn analysis · Real-value pallet</p>
+    </div>
+    <div class="rule-tip" style="margin-left:auto">
+      <span class="rule-tip-btn">ℹ️ Rule kéo Rack</span>
+      <div class="rule-tip-box">
+        <div class="rule-tip-title">📌 Rule kéo hàng Rack → Sàn</div>
+        <ul class="rule-tip-list">
+          <li><b>FEFO + %SL:</b> Quét cả Sàn &amp; Rack, ưu tiên <b>HSD sớm nhất</b> (cùng ngày lấy Sàn trước) và đạt <span class="hl">GT &gt; 50%</span> / <span class="hl">MT &gt; 72%</span>.</li>
+          <li><b>Sàn thiếu tồn:</b> Kéo đủ phần thiếu từ các lot Rack đạt chuẩn.</li>
+          <li><b>Sàn đủ tồn nhưng Rack cũ hơn</b> (hoặc Sàn fail SL): Gợi ý kéo lot cũ trên Rack xuống theo FEFO (nhãn <span class="hl">FEFO</span>).</li>
+          <li><b>Pallet nguyên:</b> Chỉ kéo pallet nguyên từ khu Rack (<code>B/C/D 046–106</code>).</li>
+        </ul>
+      </div>
     </div>
   </div>
 
@@ -997,6 +968,18 @@
     <div class="move-section" id="movePlanSection">
       <div class="move-section-title">
         <span class="dot"></span>🚛 Moving Plan – Rack → Sàn (FEFO)
+        <div class="rule-tip tip-left">
+          <span class="rule-tip-btn">ℹ️ Rule kéo Rack</span>
+          <div class="rule-tip-box">
+            <div class="rule-tip-title">📌 Rule kéo hàng Rack → Sàn</div>
+            <ul class="rule-tip-list">
+              <li><b>FEFO + %SL:</b> Quét cả Sàn &amp; Rack, ưu tiên <b>HSD sớm nhất</b> (cùng ngày lấy Sàn trước) và đạt <span class="hl">GT &gt; 50%</span> / <span class="hl">MT &gt; 72%</span>.</li>
+              <li><b>Sàn thiếu tồn:</b> Kéo đủ phần thiếu từ các lot Rack đạt chuẩn.</li>
+              <li><b>Sàn đủ tồn nhưng Rack cũ hơn</b> (hoặc Sàn fail SL): Gợi ý kéo lot cũ trên Rack xuống theo FEFO (nhãn <span class="hl">FEFO</span>).</li>
+              <li><b>Pallet nguyên:</b> Chỉ kéo pallet nguyên từ khu Rack (<code>B/C/D 046–106</code>).</li>
+            </ul>
+          </div>
+        </div>
         <button class="btn-export" id="btnExportMove" onclick="exportMovingPlan()" disabled style="margin-left:auto">📅
           Xuất Excel</button>
       </div>
@@ -1004,8 +987,8 @@
     </div>
   </div>
 
-  <!-- SheetJS -->
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- SheetJS with cell styling (xlsx-js-style) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
   <script>
     // ──────────────────────────────────────────────
     // State
@@ -1201,9 +1184,10 @@
           getCol(r, 'Sub').toUpperCase() === 'SS0'
         );
 
-        // ── INV14: group summary + collect raw rack lots per SKU ──
+        // ── INV14: group summary + collect raw rack & san lots per SKU ──
         const inv14Map = {};
         const rackLotMap = {};
+        const sanLotMap = {};
         inv14Filtered.forEach(r => {
           // INV14 cột SKU có thể là 'Mã Item' hoặc 'Ma Item'
           const sku = getCol(r, 'Ma Item');
@@ -1215,14 +1199,19 @@
           if (!sku) return;
           if (!inv14Map[sku]) inv14Map[sku] = { rack: 0, san: 0, name: tenItem };
           inv14Map[sku][rackType] += pallet;
+          const lotObj = {
+            locator,
+            lotNo: getCol(r, 'Lot number'),
+            expiryStr: getCol(r, 'Ngay het han'),
+            pallets: pallet,
+            zone: rackType
+          };
           if (rackType === 'rack') {
             if (!rackLotMap[sku]) rackLotMap[sku] = [];
-            rackLotMap[sku].push({
-              locator,
-              lotNo: getCol(r, 'Lot number'),
-              expiryStr: getCol(r, 'Ngay het han'),
-              pallets: pallet
-            });
+            rackLotMap[sku].push(lotObj);
+          } else {
+            if (!sanLotMap[sku]) sanLotMap[sku] = [];
+            sanLotMap[sku].push(lotObj);
           }
         });
 
@@ -1249,13 +1238,21 @@
           return { sku, name, soQty, rack: inv.rack, san: inv.san, totalInv };
         });
 
-        // ── Build moving plan ──
-        movingData = buildMovingPlan(tableData, rackLotMap, skuChannel);
+        // ── Build moving plan (FEFO + Shelf Life picking simulation across Sàn & Rack) ──
+        movingData = buildMovingPlan(tableData, rackLotMap, sanLotMap, skuChannel);
 
-        // ── Gắn toMove vào tableData để hiển thị trong bảng chính ──
-        const moveBySkU = {};
-        movingData.forEach(m => { moveBySkU[m.sku] = m.lots.reduce((s, l) => s + l.toMove, 0); });
-        tableData.forEach(r => { r.toMove = moveBySkU[r.sku] != null ? moveBySkU[r.sku] : null; });
+        // ── Gắn toMove & moveReason vào tableData để hiển thị trong bảng chính ──
+        const moveBySku = {};
+        movingData.forEach(m => {
+          moveBySku[m.sku] = {
+            toMove: m.lots.reduce((s, l) => s + l.toMove, 0),
+            reason: m.reason
+          };
+        });
+        tableData.forEach(r => {
+          r.toMove = moveBySku[r.sku] != null ? moveBySku[r.sku].toMove : null;
+          r.moveReason = moveBySku[r.sku] != null ? moveBySku[r.sku].reason : null;
+        });
 
         // ── Update summary cards ──
         const totSO = tableData.reduce((s, r) => s + r.soQty, 0);
@@ -1315,14 +1312,20 @@
         else if (total > 0) badge = `<span class="badge badge-warn">⚠ Thiếu ${fmt(r.soQty - total)}</span>`;
         else badge = `<span class="badge badge-danger">✗ Hết hàng</span>`;
 
-        // Cột Cần Move
+        // Cột Cần Move (bao gồm cả trường hợp thiếu sàn và trường hợp Sàn đủ nhưng FEFO/SL phải kéo từ Rack)
         const needMove = r.soQty - r.san;
         let moveCell = '';
-        if (needMove <= 0) {
-          moveCell = `<span style="color:var(--accent2);font-size:12px">✓ Không cần</span>`;
+        if (r.toMove != null && r.toMove > 0) {
+          const fefoTag = r.moveReason === 'fefo'
+            ? ` <span style="font-size:10px;background:rgba(108,99,255,.2);color:var(--accent);padding:1px 5px;border-radius:4px;vertical-align:middle" title="Sàn đủ tồn nhưng chạy FEFO + %SL cần kéo lot cũ hơn từ Rack">FEFO</span>`
+            : '';
+          moveCell = `<span style="color:#f97316;font-weight:700;font-size:14px">▼ ${r.toMove}</span>${fefoTag}`;
+        } else if (needMove > 0 && r.rack > 0) {
+          moveCell = `<span style="color:var(--danger);font-size:12px" title="Rack có tồn nhưng không đủ điều kiện SL% hoặc pallet nguyên">⚠ 0 (SL fail)</span>`;
+        } else if (needMove > 0 && r.rack === 0) {
+          moveCell = `<span style="color:var(--muted);font-size:12px">— (Không có Rack)</span>`;
         } else {
-          const moveQty = r.toMove != null ? r.toMove : Math.ceil(needMove);
-          moveCell = `<span style="color:#f97316;font-weight:700;font-size:14px">▼ ${moveQty}</span>`;
+          moveCell = `<span style="color:var(--accent2);font-size:12px">✓ Không cần</span>`;
         }
 
         // Nhóm: Rack (có rack > 0) vs Chỉ Sàn
@@ -1408,16 +1411,33 @@
       return isNaN(d.getTime()) ? null : d;
     }
 
-    // Parse expiry: 'DD-Mon-YYYY' (e.g., '05-JAN-2029') or 'DD/MM/YYYY'
-    function parseExpiryDate(str) {
+    // Parse expiry: Excel serial number, 'DD-Mon-YYYY' (e.g., '05-JAN-2029'), 'DD/MM/YYYY', 'DD-MM-YYYY', or 'YYYY-MM-DD'
+    function parseExpiryDate(val) {
+      if (val === null || val === undefined || val === '') return null;
+      if (val instanceof Date) return isNaN(val.getTime()) ? null : new Date(val.getFullYear(), val.getMonth(), val.getDate());
+      const str = String(val).trim();
       if (!str) return null;
+
+      // Excel serial date (number or numeric string, e.g. 47123)
+      if (/^\d+(\.\d+)?$/.test(str)) {
+        const serial = parseFloat(str);
+        if (serial >= 20000 && serial <= 100000) {
+          const utcDate = new Date((Math.floor(serial) - 25569) * 86400 * 1000);
+          const d = new Date(utcDate.getUTCFullYear(), utcDate.getUTCMonth(), utcDate.getUTCDate());
+          return isNaN(d.getTime()) ? null : d;
+        }
+      }
+
       const MONTHS = { JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5, JUL: 6, AUG: 7, SEP: 8, OCT: 9, NOV: 10, DEC: 11 };
       // DD-Mon-YYYY
       const m1 = str.match(/^(\d{1,2})-([A-Z]{3})-(\d{4})$/i);
-      if (m1) { const d = new Date(parseInt(m1[3]), MONTHS[m1[2].toUpperCase()], parseInt(m1[1])); return isNaN(d.getTime()) ? null : d; }
-      // DD/MM/YYYY
-      const m2 = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
-      if (m2) { const d = new Date(parseInt(m2[3]), parseInt(m2[2]) - 1, parseInt(m2[1])); return isNaN(d.getTime()) ? null : d; }
+      if (m1) { const d = new Date(parseInt(m1[3], 10), MONTHS[m1[2].toUpperCase()], parseInt(m1[1], 10)); return isNaN(d.getTime()) ? null : d; }
+      // DD/MM/YYYY or DD-MM-YYYY
+      const m2 = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if (m2) { const d = new Date(parseInt(m2[3], 10), parseInt(m2[2], 10) - 1, parseInt(m2[1], 10)); return isNaN(d.getTime()) ? null : d; }
+      // YYYY-MM-DD
+      const m3 = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (m3) { const d = new Date(parseInt(m3[1], 10), parseInt(m3[2], 10) - 1, parseInt(m3[3], 10)); return isNaN(d.getTime()) ? null : d; }
       return null;
     }
 
@@ -1432,51 +1452,102 @@
     }
 
     // ──────────────────────────────────────────────
-    // Build Moving Plan
+    // FEFO comparator: HSD sớm nhất → NSX sớm nhất → cùng ngày ưu tiên Sàn trước Rack
     // ──────────────────────────────────────────────
-    function buildMovingPlan(tableData, rackLotMap, skuChannel) {
-      const today = new Date(); today.setHours(0, 0, 0, 0);
+    function compareFEFO(a, b) {
+      const aDate = a.exp || a.mfg;
+      const bDate = b.exp || b.mfg;
+      if (aDate && bDate) {
+        const diff = aDate - bDate;
+        if (diff !== 0) return diff;
+      } else if (aDate && !bDate) return -1;
+      else if (!aDate && bDate) return 1;
+
+      if (a.mfg && b.mfg) {
+        const diff = a.mfg - b.mfg;
+        if (diff !== 0) return diff;
+      } else if (a.mfg && !b.mfg) return -1;
+      else if (!a.mfg && b.mfg) return 1;
+
+      if (a.zone !== b.zone) return a.zone === 'san' ? -1 : 1;
+      return 0;
+    }
+
+    // ──────────────────────────────────────────────
+    // Build Moving Plan (Picking Rule: FEFO + Ngưỡng %SL trên toàn bộ Sàn & Rack)
+    // ──────────────────────────────────────────────
+    function buildMovingPlan(tableData, rackLotMap, sanLotMap, skuChannel) {
       const result = [];
 
       tableData.forEach(row => {
-        const { sku, name, soQty, san } = row;
-        const needToMove = soQty - san;
-        if (needToMove <= 0) return; // Sàn đã đủ
+        const { sku, name, soQty, san, rack } = row;
+        if (soQty <= 0) return;
+
+        const rawRackLots = rackLotMap[sku] || [];
+        const rawSanLots = sanLotMap[sku] || [];
+        // Không có hàng trên Rack thì không thể kéo từ Rack xuống
+        if (!rawRackLots.length) return;
 
         const channel = skuChannel[sku] || 'MT';
         const threshold = channel === 'GT' ? 50 : 72; // shelf life % required
-        const lots = rackLotMap[sku] || [];
 
-        // Enrich lots: parse dates, calc shelf life %, filter & sort FEFO (earliest mfg first)
-        const enriched = lots.map(l => {
+        const enrichLot = l => {
           const mfg = parseMfgDate(l.lotNo);
           const exp = parseExpiryDate(l.expiryStr);
           const slPct = shelfLifePct(mfg, exp);
           const eligible = slPct !== null && slPct > threshold;
-          const wholePallets = Math.floor(l.pallets); // can only move whole pallets
-          return { ...l, mfg, exp, slPct, eligible, wholePallets };
-        });
+          const wholePallets = Math.floor(l.pallets); // Rack chỉ kéo pallet nguyên
+          return { ...l, mfg, exp, slPct, eligible, wholePallets, toMove: 0 };
+        };
 
-        // Sort FEFO: earliest mfg date first (null mfg → last)
-        enriched.sort((a, b) => {
-          if (!a.mfg && !b.mfg) return 0;
-          if (!a.mfg) return 1;
-          if (!b.mfg) return -1;
-          return a.mfg - b.mfg;
-        });
+        const rackLots = rawRackLots.map(enrichLot);
+        const sanLots = rawSanLots.map(enrichLot);
 
-        // Allocate from eligible lots
-        let stillNeeded = Math.ceil(needToMove); // round up to whole pallets
-        const allocations = enriched.map(l => ({ ...l, toMove: 0 }));
-        for (const alloc of allocations) {
-          if (stillNeeded <= 0) break;
-          if (!alloc.eligible || alloc.wholePallets <= 0) continue;
-          const take = Math.min(alloc.wholePallets, stillNeeded);
-          alloc.toMove = take;
-          stillNeeded -= take;
+        // Mô phỏng picking FEFO + %SL trên toàn bộ tồn kho (cả Sàn & Rack)
+        const allLots = [...sanLots, ...rackLots].sort(compareFEFO);
+
+        let remainingDemand = soQty;
+        for (const lot of allLots) {
+          if (remainingDemand <= 1e-6) break;
+          if (!lot.eligible) continue;
+
+          if (lot.zone === 'san') {
+            if (lot.pallets <= 0) continue;
+            const take = Math.min(lot.pallets, remainingDemand);
+            remainingDemand -= take;
+          } else {
+            // Rack: chỉ hạ pallet nguyên
+            if (lot.wholePallets <= 0) continue;
+            const take = Math.min(lot.wholePallets, Math.ceil(remainingDemand - 1e-6));
+            lot.toMove = take;
+            remainingDemand -= take;
+          }
         }
 
-        result.push({ sku, name, channel, threshold, needToMove: Math.ceil(needToMove), san, soQty, lots: allocations, fulfilled: stillNeeded <= 0 });
+        const totalToMove = rackLots.reduce((s, l) => s + l.toMove, 0);
+        const sanEnoughByTotal = san >= soQty;
+        const unfulfilled = remainingDemand > 1e-6 ? Math.ceil(remainingDemand - 1e-6) : 0;
+
+        // Nếu Sàn đã đủ tồn VÀ chạy FEFO + %SL không cần kéo pallet nào từ Rack (và không thiếu hàng) → bỏ qua
+        if (sanEnoughByTotal && totalToMove === 0 && unfulfilled === 0) return;
+
+        // Sắp xếp danh sách Rack lots theo FEFO để hiển thị
+        rackLots.sort(compareFEFO);
+
+        const needToMove = totalToMove + unfulfilled;
+        const reason = sanEnoughByTotal ? 'fefo' : 'shortage';
+
+        // Lưu HSD sớm nhất của lot Sàn đạt chuẩn để hiển thị tham chiếu khi lý do là FEFO
+        const eligibleSanLots = sanLots.filter(l => l.eligible && l.pallets > 0).sort(compareFEFO);
+        const earliestSanExp = eligibleSanLots.length ? (eligibleSanLots[0].exp || eligibleSanLots[0].mfg) : null;
+
+        result.push({
+          sku, name, channel, threshold,
+          needToMove, san, soQty, rack,
+          reason, earliestSanExp,
+          lots: rackLots,
+          fulfilled: unfulfilled === 0
+        });
       });
 
       return result;
@@ -1501,12 +1572,15 @@
         const fulfillBadge = d.fulfilled
           ? `<span class="move-chip chip-ok">✓ Đủ plan</span>`
           : `<span class="move-chip chip-fail">⚠ Thiếu ${fmt(d.needToMove - totalToMove)} plt</span>`;
+        const reasonBadge = d.reason === 'fefo'
+          ? `<span class="move-chip chip-mt" title="Sàn đủ tổng tồn (${fmt(d.san)} ≥ ${fmt(d.soQty)}), nhưng chạy FEFO + %SL cần kéo lot cũ hơn từ Rack${d.earliestSanExp ? ' (HSD Sàn sớm nhất đạt SL: ' + fmtDate(d.earliestSanExp) + ')' : ' (Sàn không có lot đạt SL)'}">🔄 FEFO · Sàn đủ${d.earliestSanExp ? ' (Sàn: ' + fmtDate(d.earliestSanExp) + ')' : ' (Sàn fail SL)'}</span>`
+          : '';
 
         const rows = d.lots.map(l => {
           const sl = l.slPct !== null ? l.slPct.toFixed(1) + '%' : '—';
           const slNum = l.slPct || 0;
           const barClass = slNum >= d.threshold ? 'sl-ok' : 'sl-fail';
-          const barW = Math.min(100, slNum).toFixed(0);
+          const barW = Math.max(0, Math.min(100, slNum)).toFixed(0);
           const rowClass = !l.eligible ? 'ineligible' : '';
           const moveCell = l.toMove > 0
             ? `<span class="move-qty">▼ ${l.toMove}</span>`
@@ -1534,6 +1608,7 @@
         <span class="sku-name" title="${d.name}">${d.name.length > 50 ? d.name.substring(0, 50) + '…' : d.name}</span>
         <div class="move-meta">
           ${chBadge}
+          ${reasonBadge}
           <span class="move-chip chip-need">Cần move: ${d.needToMove} plt</span>
           ${fulfillBadge}
         </div>
@@ -1578,8 +1653,7 @@
 
       const rows = data.map((r, i) => {
         const total = r.rack + r.san;
-        const needMove = r.soQty - r.san;
-        const moveQty = needMove <= 0 ? 0 : (r.toMove != null ? r.toMove : Math.ceil(needMove));
+        const moveQty = r.toMove != null && r.toMove > 0 ? r.toMove : 0;
         const grp = r.rack > 0 ? 'Rack' : 'Chỉ Sàn';
         let status = total >= r.soQty ? 'Đủ hàng' : total > 0 ? `Thiếu ${fmtRaw(r.soQty - total)}` : 'Hết hàng';
         return [i + 1, r.sku, r.name, fmtN(r.soQty), fmtN(r.rack), fmtN(r.san), fmtN(total), moveQty || '', grp, status];
@@ -1604,7 +1678,7 @@
       for (let c = range.s.c; c <= range.e.c; c++) {
         const cell = ws[XLSX.utils.encode_cell({ r: 0, c })];
         if (cell) {
-          cell.s = { font: { bold: true, color: { rgb: 'FFFFFF' } }, fill: { fgColor: { rgb: '1A1D27' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: borderStyle() };
+          cell.s = { font: { bold: true, color: { rgb: 'FFFFFF' } }, fill: { patternType: 'solid', fgColor: { rgb: '1A1D27' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: borderStyle() };
         }
       }
       // Data rows
@@ -1633,21 +1707,22 @@
       const fmtN = v => (v === null || v === undefined) ? '' : Number(v);
 
       // ─ Sheet 1: Tổng hợp ─
-      const summaryHeaders = ['SKU', 'Tên sản phẩm', 'Kênnh', 'Ngưỡng SL%',
-        'Sàn hiện tại', 'SO demand', 'Cần move (plt)', 'Planè (plt)', 'Kết quả'];
+      const summaryHeaders = ['SKU', 'Tên sản phẩm', 'Kênh', 'Ngưỡng SL%', 'Lý do',
+        'Sàn hiện tại', 'SO demand', 'Cần move (plt)', 'Plan (plt)', 'Kết quả'];
       const summaryRows = movingData.map(d => {
         const planned = d.lots.reduce((s, l) => s + l.toMove, 0);
-        return [d.sku, d.name, d.channel, d.threshold + '%',
+        const reasonText = d.reason === 'fefo' ? 'FEFO (Sàn đủ)' : 'Thiếu sàn';
+        return [d.sku, d.name, d.channel, d.threshold + '%', reasonText,
         fmtN(d.san), fmtN(d.soQty), d.needToMove, planned,
         d.fulfilled ? 'Đủ plan' : `Thiếu ${d.needToMove - planned} plt`];
       });
       const wsSummary = XLSX.utils.aoa_to_sheet([summaryHeaders, ...summaryRows]);
-      wsSummary['!cols'] = [14, 45, 8, 10, 14, 14, 16, 14, 16].map(w => ({ wch: w }));
+      wsSummary['!cols'] = [14, 45, 8, 10, 16, 14, 14, 16, 14, 16].map(w => ({ wch: w }));
       styleHeaderRow(wsSummary, summaryHeaders.length);
       XLSX.utils.book_append_sheet(wb, wsSummary, 'Tổng hợp');
 
       // ─ Sheet 2: Chi tiết từng lot ─
-      const detailHeaders = ['SKU', 'Tên sản phẩm', 'Kênnh', 'Locator', 'Lot Number',
+      const detailHeaders = ['SKU', 'Tên sản phẩm', 'Kênh', 'Locator', 'Lot Number',
         'NSX', 'HSD', 'Shelf Life %', 'SL Đạt', 'Pallet (thực)', 'Pallet nguyên', 'To Move'];
       const detailRows = [];
       movingData.forEach(d => {
@@ -1682,7 +1757,7 @@
     function styleHeaderRow(ws, colCount) {
       for (let c = 0; c < colCount; c++) {
         const cell = ws[XLSX.utils.encode_cell({ r: 0, c })];
-        if (cell) cell.s = { font: { bold: true, color: { rgb: 'FFFFFF' } }, fill: { fgColor: { rgb: '22263A' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: borderStyle() };
+        if (cell) cell.s = { font: { bold: true, color: { rgb: 'FFFFFF' } }, fill: { patternType: 'solid', fgColor: { rgb: '22263A' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border: borderStyle() };
       }
     }
 
