@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Racking Ops – MTD Inventory vs SO Analysis</title>
+  <title>Racking Ops – Inventory vs SO Analysis</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -826,27 +826,197 @@
       color: var(--accent2);
       font-weight: 600;
     }
+
+    /* Warehouse switcher */
+    .header-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .wh-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .wh-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all .15s;
+      letter-spacing: .03em;
+    }
+
+    .wh-btn:hover {
+      color: var(--text);
+    }
+
+    .wh-btn.active {
+      background: linear-gradient(135deg, var(--accent), #9c6bff);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(108, 99, 255, .35);
+    }
+
+    /* Mandatory DC selection modal */
+    .wh-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 12, 20, .86);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+
+    .wh-modal-backdrop.hidden {
+      display: none !important;
+    }
+
+    .wh-modal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 30px;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .6);
+      text-align: center;
+    }
+
+    .wh-modal-card h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .wh-modal-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .wh-modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .wh-choice {
+      background: var(--card2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 16px;
+      cursor: pointer;
+      transition: all .18s ease;
+      text-align: left;
+      color: var(--text);
+    }
+
+    .wh-choice:hover {
+      border-color: var(--accent);
+      background: rgba(108, 99, 255, .12);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(108, 99, 255, .25);
+    }
+
+    .wh-choice.mtf:hover {
+      border-color: var(--accent2);
+      background: rgba(0, 212, 170, .1);
+      box-shadow: 0 10px 24px rgba(0, 212, 170, .2);
+    }
+
+    .wh-choice-code {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wh-choice.mtd .wh-choice-code {
+      color: var(--accent);
+    }
+
+    .wh-choice.mtf .wh-choice-code {
+      color: var(--accent2);
+    }
+
+    .wh-choice-meta {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .wh-choice-meta b {
+      color: var(--text);
+    }
   </style>
 </head>
 
 <body>
 
+  <!-- Mandatory DC Selection Modal -->
+  <div class="wh-modal-backdrop" id="whModal" role="dialog" aria-modal="true" aria-labelledby="whModalTitle">
+    <div class="wh-modal-card">
+      <h2 id="whModalTitle">🏭 Chọn Kho (DC) làm việc</h2>
+      <p>Vui lòng chọn đúng DC trước khi bắt đầu để tránh chạy nhầm dữ liệu giữa <b>MTD</b> và <b>MTF</b>.</p>
+      <div class="wh-modal-grid">
+        <button type="button" class="wh-choice mtd" onclick="setWarehouse('MTD')">
+          <div class="wh-choice-code">🏭 MTD</div>
+          <div class="wh-choice-meta">
+            Sub: <b>SS0</b><br>
+            Rack: <b>B/C/D 046–106</b>
+          </div>
+        </button>
+        <button type="button" class="wh-choice mtf" onclick="setWarehouse('MTF')">
+          <div class="wh-choice-code">🏭 MTF</div>
+          <div class="wh-choice-meta">
+            Sub: <b>SS1</b><br>
+            Rack: <b>X/Z 101–366</b>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div class="header">
     <div class="header-icon">📦</div>
     <div>
-      <h1>Racking Ops – MTD Inventory vs SO</h1>
+      <h1>Racking Ops – <span id="whTitle">Chưa chọn DC</span> Inventory vs SO</h1>
       <p>Merge INV14 + SO04 · Rack / Sàn analysis · Real-value pallet</p>
     </div>
-    <div class="rule-tip" style="margin-left:auto">
-      <span class="rule-tip-btn">ℹ️ Rule kéo Rack</span>
-      <div class="rule-tip-box">
-        <div class="rule-tip-title">📌 Rule kéo hàng Rack → Sàn</div>
-        <ul class="rule-tip-list">
-          <li><b>FEFO + %SL:</b> Quét cả Sàn &amp; Rack, ưu tiên <b>HSD sớm nhất</b> (cùng ngày lấy Sàn trước) và đạt <span class="hl">GT &gt; 50%</span> / <span class="hl">MT &gt; 72%</span>.</li>
-          <li><b>Sàn thiếu tồn:</b> Kéo đủ phần thiếu từ các lot Rack đạt chuẩn.</li>
-          <li><b>Sàn đủ tồn nhưng Rack cũ hơn</b> (hoặc Sàn fail SL): Gợi ý kéo lot cũ trên Rack xuống theo FEFO (nhãn <span class="hl">FEFO</span>).</li>
-          <li><b>Pallet nguyên:</b> Chỉ kéo pallet nguyên từ khu Rack (<code>B/C/D 046–106</code>).</li>
-        </ul>
+    <div class="header-actions">
+      <div class="wh-switcher" role="group" aria-label="Chọn Warehouse">
+        <button class="wh-btn" id="whBtnMTD" onclick="setWarehouse('MTD')">🏭 MTD</button>
+        <button class="wh-btn" id="whBtnMTF" onclick="setWarehouse('MTF')">🏭 MTF</button>
+      </div>
+      <div class="rule-tip">
+        <span class="rule-tip-btn">ℹ️ Rule kéo Rack</span>
+        <div class="rule-tip-box">
+          <div class="rule-tip-title">📌 Rule kéo hàng Rack → Sàn</div>
+          <ul class="rule-tip-list">
+            <li><b>FEFO + %SL:</b> Quét cả Sàn &amp; Rack, ưu tiên <b>HSD sớm nhất</b> (cùng ngày lấy Sàn trước) và đạt <span class="hl">GT &gt; 50%</span> / <span class="hl">MT &gt; 72%</span>.</li>
+            <li><b>Sàn thiếu tồn:</b> Kéo đủ phần thiếu từ các lot Rack đạt chuẩn.</li>
+            <li><b>Sàn đủ tồn nhưng Rack cũ hơn</b> (hoặc Sàn fail SL): Gợi ý kéo lot cũ trên Rack xuống theo FEFO (nhãn <span class="hl">FEFO</span>).</li>
+            <li><b>Pallet nguyên:</b> Chỉ kéo pallet nguyên từ khu Rack (<code class="rackDescLabel">Theo DC đã chọn</code>).</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -856,7 +1026,7 @@
     <!-- INV14 -->
     <div class="upload-card">
       <h3>📋 INV14 – Tồn kho</h3>
-      <p>Header dòng 2 · Filter Warehouse = MTD · Sub = SS0</p>
+      <p>Header dòng 2 · Filter Warehouse = <b id="inv14WhLabel">—</b> · Sub = <b id="inv14SubLabel">—</b></p>
       <div class="drop-zone" id="dropINV14" ondragover="onDragOver(event,'dropINV14')"
         ondragleave="onDragLeave('dropINV14')" ondrop="onDrop(event,'inv14')">
         <input type="file" id="fileINV14" accept=".xls,.xlsx" multiple onchange="onFileChange(event,'inv14')">
@@ -869,7 +1039,7 @@
     <!-- SO04 -->
     <div class="upload-card">
       <h3>🛒 SO04 – Sales Order</h3>
-      <p>Header dòng 2 · Filter Warehouse = MTD · SO Status = BOOKED · Unc = Y</p>
+      <p>Header dòng 2 · Filter Warehouse = <b id="so04WhLabel">—</b> · SO Status = BOOKED · Unc = Y</p>
       <div class="drop-zone" id="dropSO04" ondragover="onDragOver(event,'dropSO04')"
         ondragleave="onDragLeave('dropSO04')" ondrop="onDrop(event,'so04')">
         <input type="file" id="fileSO04" accept=".xls,.xlsx" multiple onchange="onFileChange(event,'so04')">
@@ -976,7 +1146,7 @@
               <li><b>FEFO + %SL:</b> Quét cả Sàn &amp; Rack, ưu tiên <b>HSD sớm nhất</b> (cùng ngày lấy Sàn trước) và đạt <span class="hl">GT &gt; 50%</span> / <span class="hl">MT &gt; 72%</span>.</li>
               <li><b>Sàn thiếu tồn:</b> Kéo đủ phần thiếu từ các lot Rack đạt chuẩn.</li>
               <li><b>Sàn đủ tồn nhưng Rack cũ hơn</b> (hoặc Sàn fail SL): Gợi ý kéo lot cũ trên Rack xuống theo FEFO (nhãn <span class="hl">FEFO</span>).</li>
-              <li><b>Pallet nguyên:</b> Chỉ kéo pallet nguyên từ khu Rack (<code>B/C/D 046–106</code>).</li>
+              <li><b>Pallet nguyên:</b> Chỉ kéo pallet nguyên từ khu Rack (<code class="rackDescLabel">Theo DC đã chọn</code>).</li>
             </ul>
           </div>
         </div>
@@ -991,11 +1161,57 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
   <script>
     // ──────────────────────────────────────────────
-    // State
+    // Warehouse Config & State
     // ──────────────────────────────────────────────
+    const WAREHOUSE_CONFIG = {
+      MTD: {
+        warehouse: 'MTD',
+        sub: 'SS0',
+        rackDesc: 'B/C/D 046–106',
+        rackLetters: ['B', 'C', 'D'],
+        rackMin: 46,
+        rackMax: 106
+      },
+      MTF: {
+        warehouse: 'MTF',
+        sub: 'SS1',
+        rackDesc: 'X/Z 101–366',
+        rackLetters: ['X', 'Z'],
+        rackMin: 101,
+        rackMax: 366
+      }
+    };
+    let activeWarehouse = null;
     const files = { inv14: [], so04: [] };
     let tableData = [];
     let movingData = []; // per-SKU moving plan
+
+    function openWhModal() {
+      const modal = document.getElementById('whModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function setWarehouse(wh) {
+      if (!WAREHOUSE_CONFIG[wh]) return;
+      activeWarehouse = wh;
+      const cfg = WAREHOUSE_CONFIG[wh];
+      const modal = document.getElementById('whModal');
+      if (modal) modal.classList.add('hidden');
+      Object.keys(WAREHOUSE_CONFIG).forEach(k => {
+        const btn = document.getElementById('whBtn' + k);
+        if (btn) btn.classList.toggle('active', k === wh);
+      });
+      document.getElementById('whTitle').textContent = cfg.warehouse;
+      document.getElementById('inv14WhLabel').textContent = cfg.warehouse;
+      document.getElementById('inv14SubLabel').textContent = cfg.sub;
+      document.getElementById('so04WhLabel').textContent = cfg.warehouse;
+      document.querySelectorAll('.rackDescLabel').forEach(el => {
+        el.textContent = cfg.rackDesc;
+      });
+      if (files.inv14.length && files.so04.length) {
+        runAnalysis();
+      }
+    }
 
     // ──────────────────────────────────────────────
     // Drag & Drop helpers
@@ -1095,25 +1311,31 @@
 
     // ──────────────────────────────────────────────
     // Rack locator logic
-    // B046–B106, C046–C106, D046–D106
+    // MTD: B046–B106, C046–C106, D046–D106
+    // MTF: X101–X366, Z101–Z366
     // ──────────────────────────────────────────────
-    function isRack(locator) {
+    function isRack(locator, wh = activeWarehouse) {
       if (!locator) return false;
+      const cfg = WAREHOUSE_CONFIG[wh] || WAREHOUSE_CONFIG.MTD;
       const s = String(locator).trim().toUpperCase();
-      const prefix = s.substring(0, 4); // e.g. "B046"
+      const prefix = s.substring(0, 4); // e.g. "B046" or "X101"
       if (prefix.length < 4) return false;
       const letter = prefix[0];
       const numStr = prefix.substring(1, 4);
+      if (!/^\d{3}$/.test(numStr)) return false;
       const num = parseInt(numStr, 10);
-      if (isNaN(num)) return false;
-      if ((letter === 'B' || letter === 'C' || letter === 'D') && num >= 46 && num <= 106) return true;
-      return false;
+      return cfg.rackLetters.includes(letter) && num >= cfg.rackMin && num <= cfg.rackMax;
     }
 
     // ──────────────────────────────────────────────
     // Main analysis
     // ──────────────────────────────────────────────
     async function runAnalysis() {
+      if (!activeWarehouse || !WAREHOUSE_CONFIG[activeWarehouse]) {
+        setStatus('⚠️ Vui lòng chọn Kho (MTD hoặc MTF) trước khi phân tích.');
+        openWhModal();
+        return;
+      }
       if (!files.inv14.length || !files.so04.length) {
         setStatus('⚠️ Vui lòng chọn ít nhất 1 file INV14 và 1 file SO04.');
         return;
@@ -1160,11 +1382,13 @@
 
         setStatus('<span class="spinner"></span>Đang xử lý...');
 
-        // ── SO04 Filter: Warehouse=MTD, SO Status=BOOKED, Unc=Y ──
+        const cfg = WAREHOUSE_CONFIG[activeWarehouse];
+
+        // ── SO04 Filter: Warehouse=cfg.warehouse, SO Status=BOOKED, Unc=Y ──
         const so04Filtered = so04Rows.filter(r =>
-          getCol(r, 'Warehouse').toUpperCase() === 'MTD' &&
-          getCol(r, 'SO Status').toUpperCase() === 'BOOKED' &&
-          getCol(r, 'Unc').toUpperCase() === 'Y'
+          getCol(r, 'Warehouse').trim().toUpperCase() === cfg.warehouse &&
+          getCol(r, 'SO Status').trim().toUpperCase() === 'BOOKED' &&
+          getCol(r, 'Unc').trim().toUpperCase() === 'Y'
         );
 
         // ── SO04 Group by Item No → sum Pallet (raw float) ──
@@ -1178,10 +1402,10 @@
           if (!soNameMap[sku]) soNameMap[sku] = getCol(r, 'Item Name');
         });
 
-        // ── INV14 Filter: Ware house=MTD, Sub=SS0 ──
+        // ── INV14 Filter: Ware house=cfg.warehouse, Sub=cfg.sub ──
         const inv14Filtered = inv14Rows.filter(r =>
-          getCol(r, 'Ware house').toUpperCase() === 'MTD' &&
-          getCol(r, 'Sub').toUpperCase() === 'SS0'
+          getCol(r, 'Ware house').trim().toUpperCase() === cfg.warehouse &&
+          getCol(r, 'Sub').trim().toUpperCase() === cfg.sub
         );
 
         // ── INV14: group summary + collect raw rack & san lots per SKU ──
@@ -1226,7 +1450,7 @@
         });
 
         // Diagnostic
-        setStatus(`<span class="spinner"></span>INV14: ${inv14Rows.length} dòng tổng / ${inv14Filtered.length} sau filter · SO04: ${so04Rows.length} dòng / ${so04Filtered.length} BOOKED MTD...`);
+        setStatus(`<span class="spinner"></span>INV14: ${inv14Rows.length} dòng tổng / ${inv14Filtered.length} sau filter · SO04: ${so04Rows.length} dòng / ${so04Filtered.length} BOOKED ${cfg.warehouse}...`);
 
         // ── Build result: SKUs present in SO ──
         const skus = Object.keys(soPalletMap).sort();
@@ -1273,11 +1497,11 @@
 
         renderTable(tableData);
         renderMovingPlan(movingData);
-        // Enable export buttons
-        document.getElementById('btnExportResult').disabled = false;
-        if (movingData.length) document.getElementById('btnExportMove').disabled = false;
-        document.getElementById('tableTitle').textContent = `Kết quả · ${tableData.length} SKU · INV14: ${inv14Filtered.length} dòng · SO04: ${so04Filtered.length} dòng`;
-        setStatus(`✅ Hoàn thành — ${inv14Rows.length.toLocaleString()} dòng INV14, ${so04Rows.length.toLocaleString()} dòng SO04.`);
+        // Enable/disable export buttons
+        document.getElementById('btnExportResult').disabled = !tableData.length;
+        document.getElementById('btnExportMove').disabled = !movingData.length;
+        document.getElementById('tableTitle').textContent = `Kết quả (${cfg.warehouse}) · ${tableData.length} SKU · INV14: ${inv14Filtered.length} dòng · SO04: ${so04Filtered.length} dòng`;
+        setStatus(`✅ Hoàn thành (${cfg.warehouse}) — ${inv14Rows.length.toLocaleString()} dòng INV14, ${so04Rows.length.toLocaleString()} dòng SO04.`);
       } catch (err) {
         setStatus('❌ Lỗi: ' + err.message);
         console.error(err);
@@ -1559,7 +1783,11 @@
     function renderMovingPlan(data) {
       const section = document.getElementById('movePlanSection');
       const body = document.getElementById('movePlanBody');
-      if (!data.length) { section.classList.add('hidden'); return; }
+      if (!data.length) {
+        body.innerHTML = '';
+        section.classList.add('hidden');
+        return;
+      }
       section.classList.remove('hidden');
 
       const fmtDate = d => d ? d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
@@ -1667,7 +1895,7 @@
 
       const now = new Date();
       const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}_${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
-      XLSX.writeFile(wb, `RackingOps_KetQua_${stamp}.xlsx`);
+      XLSX.writeFile(wb, `RackingOps_${activeWarehouse}_KetQua_${stamp}.xlsx`);
     }
 
     function styleResultSheet(ws, rowCount) {
@@ -1751,7 +1979,7 @@
 
       const now = new Date();
       const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}_${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
-      XLSX.writeFile(wb, `RackingOps_MovingPlan_${stamp}.xlsx`);
+      XLSX.writeFile(wb, `RackingOps_${activeWarehouse}_MovingPlan_${stamp}.xlsx`);
     }
 
     function styleHeaderRow(ws, colCount) {
